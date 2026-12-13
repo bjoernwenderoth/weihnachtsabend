@@ -1,0 +1,62 @@
+---
+import Ornament from './Ornament.astro';
+import { event, dateShort } from '../data/event';
+---
+
+<footer class="footer">
+  <div class="container inner">
+    <Ornament />
+    <p class="closing" data-reveal>{event.closing}</p>
+    <p class="sign" data-reveal style="--reveal-delay: 0.1s">– {event.host}</p>
+    <p class="meta">
+      {event.title} · {dateShort} · Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--pine-950);
+    color: var(--cream-100);
+    padding-block: clamp(5rem, 10vw, 8rem) 2.5rem;
+    border-top: 1px solid rgb(212 179 115 / 0.15);
+    text-align: center;
+  }
+
+  .inner {
+    display: grid;
+    justify-items: center;
+  }
+
+  .inner :global(.ornament) {
+    color: var(--gold-400);
+  }
+
+  .closing {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--cream-50);
+    text-wrap: balance;
+  }
+
+  .sign {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--gold-300);
+  }
+
+  .meta {
+    margin-top: clamp(4rem, 8vw, 6rem);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in srgb, var(--cream-100) 45%, transparent);
+  }
+
+  .meta a {
+    color: inherit;
+  }
+</style>

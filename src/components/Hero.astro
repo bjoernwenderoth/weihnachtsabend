@@ -1,0 +1,292 @@
+---
+import '@fontsource/fondamento/latin-400.css';
+import '@fontsource/faculty-glyphic/latin-400.css';
+import '@fontsource/alegreya-sans/latin-400.css';
+import '@fontsource/alegreya-sans/latin-700.css';
+import { Picture } from 'astro:assets';
+import ballImg from '../assets/images/goldkugel.jpg';
+import { event } from '../data/event';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const day = new Intl.DateTimeFormat('de-DE', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'Europe/Berlin',
+}).format(new Date(event.start));
+---
+
+<section class="hero" id="top">
+  <div class="photo">
+    <Picture
+      src={ballImg}
+      alt=""
+      widths={[640, 1080, 1800]}
+      sizes="max(100vw, 150svh)"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <h1>
+    <span class="gold">{event.title}</span>
+    <span>{event.heroLine}</span>
+  </h1>
+
+  <div class="facts">
+    <p><strong>{day}</strong>ab {event.arrivalTime}{event.dinnerTime && `, Essen um ${event.dinnerTime}`}</p>
+    <p><strong>{event.address.street}</strong>{event.address.zip} {event.address.city}</p>
+    <p class="timer" role="timer" data-countdown={event.start} hidden>
+      <strong data-days></strong><span data-clock></span>
+    </p>
+    <div class="actions">
+      <a class="hero-btn" href="#menue">Was euch erwartet</a>
+      <a class="hero-btn hero-btn--quiet" href={`${base}weihnachtsabend.ics`} download>In den Kalender</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Countdown bis zur Ankunft
+  const el = document.querySelector<HTMLElement>('[data-countdown]')!;
+  const days = el.querySelector<HTMLElement>('[data-days]')!;
+  const clock = el.querySelector<HTMLElement>('[data-clock]')!;
+  const target = new Date(el.dataset.countdown!).getTime();
+  const two = (n: number) => String(n).padStart(2, '0');
+  let timer = 0;
+
+  const tick = () => {
+    const s = Math.floor((target - Date.now()) / 1000);
+    if (s <= 0) {
+      days.textContent = 'Es ist so weit';
+      clock.textContent = 'Schön, dass ihr da seid.';
+      clearInterval(timer);
+      return;
+    }
+    const d = Math.floor(s / 86400);
+    days.textContent = d === 0 ? 'Heute Abend' : d === 1 ? 'Noch 1 Tag' : `Noch ${d} Tage`;
+    clock.textContent = `${two(Math.floor((s % 86400) / 3600))} Std. ${two(Math.floor((s % 3600) / 60))} Min. ${two(s % 60)} Sek.`;
+  };
+  timer = window.setInterval(tick, 1000);
+  tick();
+  el.hidden = false;
+</script>
+
+<style>
+  .hero {
+    /* Eigener Stil, unabhängig von global.css */
+    --gold: #d4b373;
+    --gold-light: #ecc982;
+    --cream: #f5efe2;
+    --font-hand: 'Fondamento', cursive;
+    --font-title: 'Faculty Glyphic', sans-serif;
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    color: var(--cream);
+    font-family: 'Alegreya Sans', sans-serif;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: max(100svh, 34rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .photo,
+  .photo :global(picture) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 50%;
+    animation: focus-in 1.8s var(--ease) both;
+  }
+
+  /* Dunkelt nur die Ecke ab, in der der Titel steht */
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(90% 95% at 12% 88%, rgb(10 25 19 / 0.86), rgb(10 25 19 / 0.5) 48%, transparent 78%);
+  }
+
+  @keyframes focus-in {
+    from {
+      filter: blur(28px) brightness(0.6);
+      transform: scale(1.1);
+    }
+  }
+
+  h1 {
+    align-self: end;
+    font-family: var(--font-hand);
+    font-weight: 400;
+    letter-spacing: normal;
+    padding: 6rem var(--gutter) clamp(1.5rem, 3.5vw, 3rem);
+    font-size: 11.6vw;
+    line-height: 0.98;
+  }
+
+  /* Breit: Der Titel endet vor der Kugel, sonst steht Gold auf Gold */
+  @media (min-width: 56rem) {
+    h1 {
+      font-size: min(7vw, 9rem);
+    }
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .gold {
+    color: var(--gold-light);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem clamp(1.75rem, 4vw, 4rem);
+    padding: 1.5rem var(--gutter);
+    background: var(--pine-900);
+  }
+
+  .facts p {
+    line-height: 1.35;
+  }
+
+  .facts strong {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.375rem;
+    font-weight: 400;
+  }
+
+  .timer {
+    min-width: 12.5rem;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .timer strong {
+    color: var(--gold-light);
+  }
+
+  .hero-btn {
+    display: inline-block;
+    padding: 0.8rem 1.35rem;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    background: var(--gold);
+    color: var(--pine-950);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out,
+      transform 0.16s var(--ease);
+  }
+
+  .hero-btn--quiet {
+    background: transparent;
+    color: var(--cream);
+  }
+
+  .hero-btn:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-btn:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    .hero-btn--quiet:hover {
+      background: var(--pine-700);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  /* Schmal: Foto oben, Titel darunter auf ruhiger Fläche */
+  @media (max-width: 55.99rem) {
+    .hero {
+      grid-template-rows: minmax(15rem, 1fr) auto auto;
+      background: var(--pine-900);
+    }
+
+    .photo {
+      position: relative;
+      inset: auto;
+      overflow: hidden;
+    }
+
+    .photo :global(img) {
+      object-position: 80% 50%;
+    }
+
+    .photo::after {
+      content: none;
+    }
+
+    h1 {
+      padding-block: 1.5rem 0.25rem;
+    }
+  }
+
+  @media (max-width: 62rem) {
+    .actions {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .facts {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .facts p:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .facts strong {
+      font-size: 1.125rem;
+    }
+
+    .timer {
+      min-width: 0;
+    }
+
+    .actions {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .actions .hero-btn {
+      padding-inline: 0.25rem;
+      text-align: center;
+    }
+  }
+</style>

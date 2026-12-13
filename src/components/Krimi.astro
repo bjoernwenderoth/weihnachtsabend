@@ -1,0 +1,551 @@
+---
+import { event } from '../data/event';
+
+const { krimi } = event;
+---
+
+<section class="krimi section" id="krimi" aria-labelledby="krimi-title">
+  <div class="container">
+    <div class="case">
+      <div class="text" data-reveal>
+        <h2 id="krimi-title" class="section-title">{krimi.title} <em>{krimi.titleAccent}</em></h2>
+        <p class="lead">{krimi.intro}</p>
+        <div class="story">
+          {krimi.story.map((absatz) => <p>{absatz}</p>)}
+        </div>
+      </div>
+
+      <div class="card" data-reveal style="--reveal-delay: 0.1s">
+        <div class="card-inner">
+          <h3 class="card-title" id="krimi-cast">Geladen sind</h3>
+          <ul class="guests" aria-labelledby="krimi-cast">
+            <li class="guest guest--host">
+              <s class="guest-name">
+                {krimi.victim.name}
+                <svg class="ink" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 14C48 8 96 15 150 10S246 13 298 7L296 10C238 17 196 11 148 15S50 13 8 19Z"></path>
+                </svg>
+              </s>
+              <span class="guest-role">{krimi.victim.role}</span>
+            </li>
+            {
+              krimi.cast.map((g) => (
+                <li class="guest">
+                  <span class="guest-name">{g.name}</span>
+                  <span class="guest-role">{g.role}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="card-note">{krimi.castNote}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="evening">
+      <div class="envelope-wrap" data-reveal>
+        <button class="envelope" type="button" data-envelope data-start={event.start} data-open-label={krimi.envelope.openLabel} data-replies={JSON.stringify(krimi.envelope.replies)} data-letter={[...krimi.envelope.letter, krimi.envelope.signature].join(' ')} aria-label={`Versiegelter Umschlag: ${krimi.envelope.label}`}>
+          <svg viewBox="0 0 480 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="env-flap" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f5efe2"></stop>
+                <stop offset="1" stop-color="#e9dfca"></stop>
+              </linearGradient>
+              <radialGradient id="env-wax" cx="0.36" cy="0.3" r="0.8">
+                <stop offset="0" stop-color="#b53440"></stop>
+                <stop offset="0.55" stop-color="#8e1f2b"></stop>
+                <stop offset="1" stop-color="#651119"></stop>
+              </radialGradient>
+            </defs>
+            <rect width="480" height="300" rx="3" fill="#ddd0b6"></rect>
+            <path class="flap-open" d="M3 2H477L258 -142Q240 -154 222 -142Z" fill="#d3c5a8"></path>
+            <g class="letter">
+              <rect x="36" y="22" width="408" height="250" rx="2" fill="#fbf8f1"></rect>
+              <text text-anchor="middle">
+                {krimi.envelope.letter.map((line, i) => <tspan x="240" y={[66, 102, 138, 166][i] ?? 166 + (i - 3) * 28}>{line}</tspan>)}
+                <tspan class="letter-sign" x="240" y={204}>{krimi.envelope.signature}</tspan>
+              </text>
+            </g>
+            <path d="M0 4V296L216 150Z" fill="#e6dbc4"></path>
+            <path d="M480 4V296L264 150Z" fill="#e6dbc4"></path>
+            <path d="M0 300L222 142Q240 130 258 142L480 300Z" fill="#efe6d4"></path>
+            <g class="flap">
+              <path d="M0 4L222 176Q240 189 258 176L480 4V10L258 184Q240 197 222 184L0 10Z" fill="#0a1913" opacity="0.14"></path>
+              <path d="M3 0H477Q481 1 478 4L258 174Q240 187 222 174L2 4Q-1 1 3 0Z" fill="url(#env-flap)"></path>
+            </g>
+            <text class="envelope-label" data-label x="240" y="268" text-anchor="middle">{krimi.envelope.label}</text>
+            <g class="seal">
+              <path
+                d="M240 124c11-1 17 5 26 9s15 9 17 19-1 17-2 26-7 17-16 21-16 5-26 4-18 0-26-6-13-13-14-22 0-17 3-26 9-16 18-20 12-4 20-5Z"
+                fill="#0a1913" opacity="0.25" transform="translate(2 5)"></path>
+              <path
+                d="M240 124c11-1 17 5 26 9s15 9 17 19-1 17-2 26-7 17-16 21-16 5-26 4-18 0-26-6-13-13-14-22 0-17 3-26 9-16 18-20 12-4 20-5Z"
+                fill="url(#env-wax)"></path>
+              <circle cx="241" cy="164" r="27" fill="none" stroke="#5b0f17" stroke-width="2"></circle>
+              <circle cx="241" cy="165.5" r="27" fill="none" stroke="#d0606a" stroke-width="0.8" opacity="0.7"></circle>
+              <text class="seal-letter" x="241" y="178" text-anchor="middle">H</text>
+            </g>
+          </svg>
+        </button>
+        <p class="reply" role="status" data-reply></p>
+      </div>
+
+      <dl class="facts" data-reveal style="--reveal-delay: 0.1s">
+        {
+          krimi.facts.map((f) => (
+            <div>
+              <dt>{f.title}</dt>
+              <dd>{f.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="rule" data-reveal>
+      <h3>{krimi.rule.title}</h3>
+      <p>{krimi.rule.guilty} <em>{krimi.rule.others}</em></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Vor dem Abend bekommt man am Umschlag nur eine Abfuhr, ab der Ankunftszeit geht er auf
+  const envelope = document.querySelector<HTMLButtonElement>('[data-envelope]')!;
+  const reply = document.querySelector<HTMLElement>('[data-reply]')!;
+  const replies: string[] = JSON.parse(envelope.dataset.replies!);
+  const label = envelope.querySelector<SVGTextElement>('[data-label]')!;
+  const start = new Date(envelope.dataset.start!).getTime();
+  let count = 0;
+
+  const update = () => {
+    const wait = start - Date.now();
+    if (wait > 0) {
+      setTimeout(update, Math.min(wait, 60 * 60 * 1000));
+      return;
+    }
+    if (envelope.classList.contains('is-open')) return;
+    label.textContent = envelope.dataset.openLabel!;
+    envelope.setAttribute('aria-label', `Versiegelter Umschlag: ${label.textContent}`);
+  };
+  update();
+
+  envelope.addEventListener('click', () => {
+    if (envelope.classList.contains('is-open')) return;
+    if (Date.now() >= start) {
+      envelope.classList.add('is-open');
+      envelope.setAttribute('aria-label', 'Geöffneter Umschlag');
+      envelope.setAttribute('aria-disabled', 'true');
+      // Der Brief ist Teil der Zeichnung, Screenreader lesen ihn hier
+      reply.classList.add('visually-hidden');
+      reply.textContent = envelope.dataset.letter!;
+      return;
+    }
+    reply.textContent = replies[Math.min(count++, replies.length - 1)];
+    envelope.classList.remove('is-poked');
+    void envelope.offsetWidth; // Animation neu starten
+    envelope.classList.add('is-poked');
+  });
+</script>
+
+<style>
+  .krimi {
+    --muted: color-mix(in srgb, var(--cream-100) 88%, var(--berry));
+    background:
+      radial-gradient(90% 60rem at 78% 0, color-mix(in srgb, var(--berry) 88%, var(--gold-400)), transparent 70%),
+      linear-gradient(var(--berry), color-mix(in srgb, var(--berry) 78%, var(--pine-950)));
+    color: var(--cream-100);
+  }
+
+  .krimi ::selection {
+    background: var(--cream-100);
+    color: var(--berry);
+  }
+
+  /* ─── Der Fall ─── */
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .text {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .section-title {
+    margin-top: 0;
+    max-width: 12ch;
+    color: var(--cream-50);
+  }
+
+  .section-title em {
+    color: var(--gold-300);
+  }
+
+  .lead {
+    margin-top: 1.5rem;
+    white-space: pre-line;
+  }
+
+  .story {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+    max-width: 54ch;
+  }
+
+  /* ─── Gästeliste, Papier wie die Menükarte ─── */
+  .card {
+    padding: clamp(0.6rem, 1.2vw, 0.9rem);
+    background: var(--cream-50);
+    color: var(--ink);
+    rotate: 1.2deg;
+    box-shadow:
+      0 40px 70px -35px rgb(10 25 19 / 0.7),
+      0 2px 6px rgb(10 25 19 / 0.2);
+  }
+
+  .card-inner {
+    border: 1px solid var(--gold-400);
+    padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.1rem, 3.5vw, 2.5rem);
+  }
+
+  .card-title {
+    font-size: var(--step-3);
+    font-style: italic;
+    text-align: center;
+    color: var(--pine-800);
+  }
+
+  .guests {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+  }
+
+  .guest {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--cream-200);
+  }
+
+  .guest-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.25rem + 0.6vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--pine-900);
+  }
+
+  .guest-role {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .guest--host {
+    flex-direction: column;
+    align-items: center;
+    padding-block: 0 1.1rem;
+    border-top: 0;
+  }
+
+  .guest--host .guest-name {
+    position: relative;
+    font-size: clamp(1.6rem, 1.4rem + 0.9vw, 2.1rem);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .guest--host .guest-role {
+    margin-top: 0.25rem;
+    color: var(--berry);
+  }
+
+  /* Der Gastgeber wird einmalig mit roter Tinte gestrichen.
+     Ohne JS und bei reduzierter Bewegung steht der Strich sofort da. */
+  .ink {
+    position: absolute;
+    inset: 33% -0.4em auto;
+    width: calc(100% + 0.8em);
+    max-width: none;
+    height: 0.58em;
+    fill: var(--berry);
+    clip-path: inset(0);
+  }
+
+  :global(.js) .ink {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.7s var(--ease) 0.9s;
+  }
+
+  :global(.js) .is-visible .ink {
+    clip-path: inset(0);
+  }
+
+  .card-note {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--cream-200);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+
+  /* ─── Ablauf mit Umschlag ─── */
+  .evening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+    margin-top: clamp(4rem, 8vw, 7rem);
+  }
+
+  .envelope {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    rotate: -2deg;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: rotate 0.3s var(--ease), scale 0.16s var(--ease), margin-top 0.6s var(--ease);
+  }
+
+  .envelope svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 18px 22px rgb(10 25 19 / 0.45));
+  }
+
+  .envelope:active {
+    scale: 0.985;
+  }
+
+  .envelope:focus-visible {
+    outline-color: var(--cream-50);
+    outline-offset: 8px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .envelope:hover {
+      rotate: -0.5deg;
+    }
+  }
+
+  .envelope.is-poked {
+    animation: refuse 0.4s ease-out;
+  }
+
+  @keyframes refuse {
+    20% { transform: translateX(-7px); }
+    45% { transform: translateX(6px); }
+    70% { transform: translateX(-3px); }
+  }
+
+  /* Öffnen: Siegel bricht, Klappe hoch, Brief kommt heraus */
+  .envelope svg {
+    overflow: visible;
+  }
+
+  .flap,
+  .flap-open {
+    transform-origin: 0 2px;
+  }
+
+  .flap {
+    transition: transform 0.25s ease-in 0.2s;
+  }
+
+  .flap-open {
+    transform: scaleY(0);
+    transition: transform 0.3s ease-out 0.45s;
+  }
+
+  .letter {
+    visibility: hidden;
+    transition:
+      transform 0.9s var(--ease) 0.7s,
+      visibility 0s 0.45s;
+  }
+
+  .letter text {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-style: italic;
+    fill: var(--ink);
+  }
+
+  .letter .letter-sign {
+    font-size: 22px;
+    fill: var(--berry);
+  }
+
+  .seal {
+    transform-origin: 241px 164px;
+    transition:
+      transform 0.25s ease-in,
+      opacity 0.25s ease-in;
+  }
+
+  .envelope-label {
+    transition: opacity 0.2s ease-out;
+  }
+
+  .envelope.is-open {
+    margin-top: 8rem;
+    rotate: 0deg;
+    cursor: default;
+  }
+
+  .is-open .flap {
+    transform: scaleY(0);
+  }
+
+  .is-open .flap-open {
+    transform: none;
+  }
+
+  .is-open .letter {
+    visibility: visible;
+    transform: translateY(-112px);
+  }
+
+  .is-open .seal {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+
+  .is-open .envelope-label {
+    opacity: 0;
+  }
+
+  .envelope-label {
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-style: italic;
+    fill: var(--ink);
+  }
+
+  .seal-letter {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 600;
+    fill: #5b0f17;
+  }
+
+  .reply {
+    max-width: 30rem;
+    min-height: 1.4em;
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-style: italic;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--gold-300);
+  }
+
+  .facts {
+    display: grid;
+    gap: 2rem;
+    max-width: 54ch;
+  }
+
+  .facts dt {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--gold-300);
+  }
+
+  .facts dd {
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+
+  /* ─── Die Regel, groß und allein ─── */
+  .rule {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    text-align: center;
+  }
+
+  .rule h3 {
+    font-size: var(--step-1);
+    color: var(--gold-300);
+  }
+
+  .rule p {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+    color: var(--cream-50);
+  }
+
+  .rule em {
+    display: block;
+    color: var(--gold-300);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .ink {
+      clip-path: inset(0);
+      transition: none;
+    }
+
+    .envelope.is-poked {
+      animation: none;
+    }
+
+    .envelope,
+    .envelope * {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .case,
+    .evening {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .text {
+      position: static;
+    }
+
+    .card {
+      rotate: none;
+    }
+
+    .envelope,
+    .reply {
+      margin-inline: auto;
+    }
+  }
+
+  /* Handys: Beruf unter dem Namen und mittig, wie auf der Menükarte */
+  @media (max-width: 30rem) {
+    .guest {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .guest-role {
+      font-size: 0.9rem;
+    }
+  }
+</style>

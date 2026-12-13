@@ -1,0 +1,215 @@
+---
+import { Picture } from 'astro:assets';
+import tableImg from '../assets/images/festtafel.jpg';
+import Ornament from './Ornament.astro';
+import Tbd from './Tbd.astro';
+import { event, dateShort } from '../data/event';
+
+const words = ['', 'einem Gang', 'zwei Gängen', 'drei Gängen', 'vier Gängen', 'fünf Gängen', 'sechs Gängen'];
+const count = event.menu.courses.length;
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+---
+
+<section class="menu section section--light" id="menue" aria-labelledby="menu-title">
+  <div class="container layout">
+    <header class="head" data-reveal>
+      <p class="eyebrow">Das Weihnachtsmenü</p>
+      <h2 id="menu-title" class="section-title">Ein Abend in <em>{words[count] ?? `${count} Gängen`}</em></h2>
+      <p class="lead">{event.menu.intro}</p>
+
+      <figure class="photo" data-reveal style="--reveal-delay: 0.15s">
+        <Picture
+          src={tableImg}
+          alt="Festlich gedeckte Tafel mit Kerzenlicht"
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 60rem) 100vw, 40vw"
+          formats={['avif', 'webp']}
+        />
+      </figure>
+    </header>
+
+    <article class="card" data-reveal style="--reveal-delay: 0.1s" aria-label="Menükarte">
+      <div class="card-inner">
+        <p class="card-kicker">Menü · {dateShort}</p>
+        <p class="card-title">Weihnachten</p>
+        <Ornament class="card-ornament" />
+
+        <ol class="courses">
+          {
+            event.menu.courses.map((c, i) => (
+              <li class="course">
+                <span class="course-num" aria-hidden="true">
+                  {roman[i] ?? i + 1}
+                </span>
+                <h3 class="course-name">{c.course}</h3>
+                <p class="dish">
+                  <Tbd value={c.dish} />
+                </p>
+                {(c.description || !c.dish) && (
+                  <p class="desc">
+                    <Tbd value={c.description} fallback="· · ·" />
+                  </p>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+
+        <Ornament class="card-ornament" />
+        <p class="card-foot">Guten Appetit</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .menu {
+    background:
+      radial-gradient(120% 80% at 100% 0%, var(--cream-50), transparent 60%),
+      var(--cream-100);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .head {
+    position: sticky;
+    top: 7rem;
+  }
+
+  .lead {
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+  }
+
+  .photo {
+    margin-top: 2.5rem;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: 0 30px 60px -30px rgb(10 25 19 / 0.45);
+  }
+
+  .photo :global(picture) {
+    height: 100%;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s var(--ease);
+  }
+
+  .photo:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  /* Menükarte */
+  .card {
+    background: var(--cream-50);
+    padding: clamp(0.6rem, 1.2vw, 0.9rem);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 40px 80px -40px rgb(10 25 19 / 0.35),
+      0 2px 6px rgb(10 25 19 / 0.06);
+  }
+
+  .card-inner {
+    border: 1px solid var(--gold-400);
+    outline: 1px solid color-mix(in srgb, var(--gold-400) 45%, transparent);
+    outline-offset: -6px;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+    text-align: center;
+  }
+
+  .card-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-600);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-3);
+    line-height: 1.1;
+    margin-top: 0.5rem;
+    color: var(--pine-800);
+  }
+
+  .card :global(.card-ornament) {
+    margin-block: 1.75rem;
+  }
+
+  .courses {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .course {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+
+  .course-num {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--gold-500);
+    letter-spacing: 0.1em;
+  }
+
+  .course-name {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .dish {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.15;
+    color: var(--pine-900);
+    max-width: 24ch;
+  }
+
+  .desc {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    max-width: 36ch;
+  }
+
+  .card-foot {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--pine-800);
+  }
+
+  @media (max-width: 60rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .head {
+      position: static;
+    }
+
+    .photo {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

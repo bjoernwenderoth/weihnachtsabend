@@ -1,0 +1,166 @@
+---
+import { Picture } from 'astro:assets';
+import giftsImg from '../assets/images/geschenke.jpg';
+import Tbd from './Tbd.astro';
+import { event } from '../data/event';
+
+const { wichteln } = event;
+---
+
+<section class="wichteln section section--dark" id="wichteln" aria-labelledby="wichteln-title">
+  <div class="container layout">
+    <div class="intro">
+      <header data-reveal>
+        <p class="eyebrow">Die Bescherung</p>
+        <h2 id="wichteln-title" class="section-title">Es wird <em>gewichtelt</em></h2>
+        <p class="lead">{wichteln.intro}</p>
+      </header>
+
+      <div class="budget" data-reveal style="--reveal-delay: 0.1s">
+        <span class="budget-label">Preisrahmen pro Geschenk</span>
+        <span class="budget-value"><Tbd value={wichteln.budget} fallback="Betrag folgt" /></span>
+      </div>
+
+      <figure class="photo" data-reveal style="--reveal-delay: 0.2s">
+        <Picture
+          src={giftsImg}
+          alt="Liebevoll verpackte Geschenke mit Kordel und Trockenblumen"
+          widths={[480, 800, 1200]}
+          sizes="(max-width: 60rem) 100vw, 45vw"
+          formats={['avif', 'webp']}
+        />
+      </figure>
+    </div>
+
+    <div class="rules-wrap">
+      <p class="eyebrow rules-kicker" data-reveal>So funktioniert’s</p>
+      <ol class="rules">
+        {
+          wichteln.rules.map((r, i) => (
+            <li class="rule" data-reveal style={`--reveal-delay: ${0.08 * i}s`}>
+              <span class="rule-num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="rule-title">{r.title}</h3>
+                <p class="rule-text">{r.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wichteln {
+    background:
+      radial-gradient(90% 60% at 0% 100%, rgb(212 179 115 / 0.08), transparent 60%),
+      var(--pine-900);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .lead {
+    margin-top: 1.5rem;
+    color: color-mix(in srgb, var(--cream-100) 80%, transparent);
+  }
+
+  .budget {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2.5rem;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid rgb(212 179 115 / 0.35);
+    background: rgb(10 25 19 / 0.35);
+  }
+
+  .budget-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+  }
+
+  .budget-value {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--cream-50);
+  }
+
+  .photo {
+    margin-top: 2.5rem;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.6s var(--ease);
+  }
+
+  .photo:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  .rules-wrap {
+    padding-top: clamp(0rem, 4vw, 3.5rem);
+  }
+
+  .rules {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+  }
+
+  .rule {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-block: 2rem;
+    border-top: 1px solid rgb(212 179 115 / 0.2);
+  }
+
+  .rule:last-child {
+    border-bottom: 1px solid rgb(212 179 115 / 0.2);
+  }
+
+  .rule-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-2);
+    line-height: 1;
+    color: var(--gold-400);
+    min-width: 2.2ch;
+  }
+
+  .rule-title {
+    font-size: var(--step-2);
+    line-height: 1.15;
+    color: var(--cream-50);
+  }
+
+  .rule-text {
+    margin-top: 0.6rem;
+    color: color-mix(in srgb, var(--cream-100) 72%, transparent);
+    max-width: 44ch;
+  }
+
+  @media (max-width: 60rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+/** Dekorativer Trenner: Linie · Stern · Linie */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['ornament', className]} aria-hidden="true">
+  <span class="line"></span>
+  <svg viewBox="0 0 24 24" width="18" height="18">
+    <path
+      d="M12 1.5l1.7 7.1 7.1-2.3-5 5.6 5 5.6-7.1-2.3L12 22.5l-1.7-7.3-7.1 2.3 5-5.6-5-5.6 7.1 2.3z"
+      fill="currentColor"></path>
+  </svg>
+  <span class="line"></span>
+</div>
+
+<style>
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    color: var(--gold-500);
+  }
+
+  .line {
+    height: 1px;
+    width: clamp(2.5rem, 8vw, 5rem);
+    background: linear-gradient(90deg, transparent, currentColor);
+  }
+
+  .line:last-child {
+    background: linear-gradient(90deg, currentColor, transparent);
+  }
+
+  svg {
+    flex: none;
+  }
+</style>

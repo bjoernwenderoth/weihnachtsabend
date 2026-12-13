@@ -1,0 +1,13 @@
+---
+/**
+ * Zeigt den Wert an – oder einen eleganten Platzhalter,
+ * solange der Wert in src/data/event.ts noch `null` ist.
+ */
+interface Props {
+  value: string | null | undefined;
+  fallback?: string;
+}
+const { value, fallback = 'Wird noch verraten' } = Astro.props;
+---
+
+{value ? <Fragment set:text={value} /> : <span class="tbd">{fallback}</span>}

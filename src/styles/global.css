@@ -1,0 +1,280 @@
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource-variable/inter/wght.css';
+
+/* ─── Design-Tokens ──────────────────────────────────────── */
+:root {
+  /* Tannengrün */
+  --pine-950: #0a1913;
+  --pine-900: #0f241b;
+  --pine-800: #163326;
+  --pine-700: #1f4433;
+  /* Creme / Papier */
+  --cream-50: #fbf8f1;
+  --cream-100: #f5efe2;
+  --cream-200: #ebe2cf;
+  --cream-300: #d9ccb2;
+  /* Gold */
+  --gold-300: #e6cf9c;
+  --gold-400: #d4b373;
+  --gold-500: #b8964f;
+  --gold-600: #96773a;
+  /* Akzent (Beere) */
+  --berry: #8e1f2b;
+
+  --ink: #1c2420;
+  --ink-soft: #4b544f;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
+  --step-3: clamp(2.2rem, 1.8rem + 2vw, 3.4rem);
+  --step-4: clamp(2.8rem, 2rem + 4vw, 5.5rem);
+  --step-5: clamp(3.4rem, 2.2rem + 6.5vw, 8.5rem);
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section-y: clamp(5rem, 10vw, 9rem);
+  --max-w: 72rem;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+/* ─── Reset & Basis ─────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.75rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--pine-950);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--gold-400);
+  color: var(--pine-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 3px;
+}
+
+/* ─── Layout-Helfer ─────────────────────────────────────── */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max-w));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+
+.section--dark {
+  background: var(--pine-900);
+  color: var(--cream-100);
+}
+
+.section--darker {
+  background: var(--pine-950);
+  color: var(--cream-100);
+}
+
+.section--light {
+  background: var(--cream-100);
+  color: var(--ink);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+}
+
+.section--dark .eyebrow,
+.section--darker .eyebrow {
+  color: var(--gold-400);
+}
+
+.section-title {
+  font-size: var(--step-4);
+  margin-top: 1rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-500);
+}
+
+.section--dark .section-title em,
+.section--darker .section-title em {
+  color: var(--gold-400);
+}
+
+.lead {
+  font-size: var(--step-1);
+  font-family: var(--font-display);
+  font-style: italic;
+  line-height: 1.45;
+  max-width: 38ch;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Buttons ───────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.6rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    transform 0.4s var(--ease);
+  cursor: pointer;
+}
+
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.btn--gold {
+  background: var(--gold-400);
+  border-color: var(--gold-400);
+  color: var(--pine-950);
+}
+
+.btn--gold:hover {
+  background: var(--gold-300);
+  border-color: var(--gold-300);
+}
+
+.btn--ghost {
+  color: var(--cream-100);
+  border-color: color-mix(in srgb, var(--cream-100) 45%, transparent);
+  background: transparent;
+}
+
+.btn--ghost:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-300);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ─── Platzhalter ───────────────────────────────────────── */
+.tbd {
+  font-style: italic;
+  opacity: 0.72;
+}
+
+/* ─── Scroll-Reveal (nur mit JS aktiv) ──────────────────── */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1.1s var(--ease),
+    transform 1.1s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

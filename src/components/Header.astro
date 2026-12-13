@@ -1,0 +1,101 @@
+---
+const links = [
+  { href: '#menue', label: 'Menü' },
+  { href: '#krimi', label: 'Krimi' },
+  { href: '#wichteln', label: 'Wichteln' },
+  { href: '#dresscode', label: 'Dresscode' },
+  { href: '#anfahrt', label: 'Anfahrt' },
+];
+---
+
+<header class="site-header" data-header>
+  <nav aria-label="Hauptnavigation">
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const links = [...header.querySelectorAll<HTMLAnchorElement>('a')];
+  const sections = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+
+  // Fläche hinter der Navigation, sobald das Titelfoto vorbei ist, und aktuellen Abschnitt markieren
+  const update = () => {
+    const line = window.innerHeight * 0.4;
+    header.classList.toggle('is-solid', window.scrollY > 24);
+    const atEnd = window.scrollY + window.innerHeight >= document.body.scrollHeight - 4;
+    const passed = sections.filter((s) => s.getBoundingClientRect().top <= line).length;
+    const active = atEnd ? links.length - 1 : passed - 1;
+    links.forEach((a, i) => {
+      if (i === active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+</script>
+
+<style>
+  .site-header {
+    --gold-light: #ecc982;
+    --header-h: 3.75rem;
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    color: #f5efe2;
+    font-family: 'Alegreya Sans', sans-serif;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    transition: background-color 0.2s ease-out;
+  }
+
+  .is-solid {
+    background: var(--pine-950);
+  }
+
+  ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: clamp(0.9rem, 2.4vw, 2rem);
+    height: var(--header-h);
+    list-style: none;
+    padding-inline: var(--gutter);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    text-decoration: none;
+    transition: color 0.15s ease-out;
+  }
+
+  a[aria-current] {
+    color: var(--gold-light);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--gold-light);
+    }
+  }
+
+  /* Schmal liegt die Navigation über hellen Lichtern, deshalb immer mit Fläche */
+  @media (max-width: 55.99rem) {
+    .site-header {
+      background: var(--pine-950);
+    }
+  }
+
+  @media (max-width: 34rem) {
+    ul {
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 1.0625rem;
+    }
+  }
+</style>

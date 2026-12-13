@@ -1,0 +1,140 @@
+---
+import { event, fullAddress, dateLong } from '../data/event';
+
+const { lat, lon } = event.address;
+const d = 0.0028; // Kartenausschnitt (kleiner = näher dran)
+const bbox = [lon - d * 1.6, lat - d, lon + d * 1.6, lat + d].map((n) => n.toFixed(5)).join(',');
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+
+const q = encodeURIComponent(fullAddress);
+const googleUrl = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+const appleUrl = `https://maps.apple.com/?daddr=${q}`;
+const osmUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
+---
+
+<section class="location section section--darker" id="anfahrt" aria-labelledby="location-title">
+  <div class="container layout">
+    <div class="info" data-reveal>
+      <p class="eyebrow">Anfahrt</p>
+      <h2 id="location-title" class="section-title">Hier <em>feiern</em> wir</h2>
+
+      <address class="address">
+        <span class="addr-name">Bei {event.host}</span>
+        <span>{event.address.street}</span>
+        <span>{event.address.zip} {event.address.city}</span>
+      </address>
+
+      <p class="when">{dateLong} · ab {event.arrivalTime}</p>
+
+      <div class="actions">
+        <a class="btn btn--gold" href={googleUrl} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path>
+            <circle cx="12" cy="9.5" r="2.5"></circle>
+          </svg>
+          Google Maps
+        </a>
+        <a class="btn btn--ghost" href={appleUrl} target="_blank" rel="noopener noreferrer">Apple Karten</a>
+      </div>
+    </div>
+
+    <figure class="map" data-reveal style="--reveal-delay: 0.15s">
+      <iframe
+        src={mapSrc}
+        title={`Karte: ${fullAddress}`}
+        loading="lazy"
+        referrerpolicy="no-referrer"></iframe>
+      <figcaption>
+        <a href={osmUrl} target="_blank" rel="noopener noreferrer">Größere Karte anzeigen</a>
+        <span>© OpenStreetMap-Mitwirkende</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .location {
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgb(31 68 51 / 0.6), transparent 70%),
+      var(--pine-950);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .address {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 2.25rem;
+    font-style: normal;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.25;
+    color: var(--cream-50);
+  }
+
+  .addr-name {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+    margin-bottom: 0.5rem;
+  }
+
+  .when {
+    margin-top: 1.25rem;
+    color: color-mix(in srgb, var(--cream-100) 70%, transparent);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+  }
+
+  .map {
+    position: relative;
+    padding: 0.6rem;
+    border: 1px solid rgb(212 179 115 / 0.35);
+    background: rgb(15 36 27 / 0.6);
+  }
+
+  .map iframe {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 0;
+    filter: saturate(0.6) sepia(0.18) contrast(1.02);
+    background: var(--pine-800);
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.85rem 0.25rem 0.2rem;
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--cream-100) 55%, transparent);
+  }
+
+  figcaption a {
+    color: var(--gold-300);
+    text-decoration: none;
+  }
+
+  figcaption a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 56rem) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
