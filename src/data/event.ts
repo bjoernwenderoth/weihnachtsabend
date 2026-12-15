@@ -31,8 +31,6 @@ export const event = {
 
   /** Startzeit = Ankunft der Gäste (lokale Zeit, Europe/Berlin) */
   start: '2026-12-19T18:00:00+01:00',
-  /** Geschätztes Ende – nur für den Kalendereintrag */
-  end: '2026-12-20T00:00:00+01:00',
 
   arrivalTime: '18:00 Uhr',
   /** Beginn des Essens */

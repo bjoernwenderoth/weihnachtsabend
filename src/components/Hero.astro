@@ -7,7 +7,6 @@ import { Picture } from 'astro:assets';
 import ballImg from '../assets/images/goldkugel.jpg';
 import { event } from '../data/event';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const day = new Intl.DateTimeFormat('de-DE', {
   weekday: 'long',
   day: 'numeric',
@@ -42,7 +41,6 @@ const day = new Intl.DateTimeFormat('de-DE', {
     </p>
     <div class="actions">
       <a class="hero-btn" href="#menue">Was euch erwartet</a>
-      <a class="hero-btn hero-btn--quiet" href={`${base}weihnachtsabend.ics`} download>In den Kalender</a>
     </div>
   </div>
 </section>
@@ -197,11 +195,6 @@ const day = new Intl.DateTimeFormat('de-DE', {
       transform 0.16s var(--ease);
   }
 
-  .hero-btn--quiet {
-    background: transparent;
-    color: var(--cream);
-  }
-
   .hero-btn:active {
     transform: scale(0.97);
   }
@@ -211,16 +204,9 @@ const day = new Intl.DateTimeFormat('de-DE', {
       background: var(--gold-light);
       border-color: var(--gold-light);
     }
-
-    .hero-btn--quiet:hover {
-      background: var(--pine-700);
-    }
   }
 
   .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
     margin-left: auto;
   }
 
@@ -280,8 +266,6 @@ const day = new Intl.DateTimeFormat('de-DE', {
     .actions {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
     }
 
     .actions .hero-btn {

@@ -56,7 +56,6 @@ src/
 ├── components/              ← Hero, Menü, Krimi, Wichteln, Dresscode, Anfahrt …
 ├── assets/images/           ← Fotos (Unsplash, automatisch optimiert zu AVIF/WebP)
 ├── pages/index.astro        ← Die Seite
-├── pages/weihnachtsabend.ics.ts  ← Kalender-Download („In den Kalender“)
 └── styles/global.css        ← Farben, Schriften, Design-Tokens
 ```
 
