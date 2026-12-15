@@ -72,7 +72,7 @@ export const event = {
   krimi: {
     title: 'Siebzig Kerzen und',
     titleAccent: 'ein Toter',
-    intro: 'Zum Menü gibt es einen Krimi.\nUnd ihr spielt alle mit.',
+    intro: 'Zum Menü reichen wir einen Krimi.\nUnd Sie spielen alle mit.',
     story: [
       'Glasfabrikant Balthasar von Hahntrift wird siebzig und lädt zum Weihnachtsessen auf sein Gut. Er hat angekündigt, an diesem Abend „ein paar Wahrheiten zu bescheren“.',
       'Dazu kommt er nicht mehr. Kurz vor dem Essen liegt er erschlagen in seiner Bibliothek. Die Straße ist zugeschneit, die Polizei braucht bis nach dem Dessert. Und wer es war, sitzt mit am Tisch.',
@@ -80,7 +80,7 @@ export const event = {
     facts: [
       {
         title: 'Vor dem Abend',
-        text: 'Ich schicke euch eure Rolle mit ein paar Ideen fürs Kostüm. Auswendig lernen müsst ihr nichts.',
+        text: 'Ihre Rolle und ein paar Ideen fürs Kostüm finden Sie im Anhang Ihrer Einladung. Auswendig lernen müssen Sie nichts.',
       },
       {
         title: 'Am Abend',
@@ -152,7 +152,7 @@ export const event = {
     title: 'Kommt in eurer Rolle' as Maybe<string>,
     /** Kurze Erklärung – Platzhalter */
     description:
-      'Ideen fürs Kostüm stehen in eurer persönlichen Einladung. Festlich mit einem Augenzwinkern reicht völlig, neu kaufen müsst ihr nichts.' as Maybe<string>,
+      'Wenn ihr Lust habt, orientiert euch gerne an eurer Rolle. Ideen stehen in eurer Einladung. Neu kaufen müsst ihr natürlich nichts.' as Maybe<string>,
   },
 
   closing: 'Ich freue mich auf euch!',
