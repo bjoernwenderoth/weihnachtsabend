@@ -114,7 +114,6 @@ export const event = {
       { name: 'Alex Pfennig', role: 'Buchhaltung' },
       { name: 'Dr. Kim Aderlass', role: 'Hausarztpraxis' },
       { name: 'Mika Mistel', role: 'Gärtnerei' },
-      { name: 'Luca Spitz', role: 'Presse' },
       { name: 'Winter', role: 'Butler' },
     ],
     castNote: 'Wer davon wirklich erscheint, zeigt sich am Abend.',
